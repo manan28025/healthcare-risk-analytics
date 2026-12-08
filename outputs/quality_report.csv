@@ -1,0 +1,16 @@
+check_name,check_type,failed_rows,total_rows,failed_pct,status
+patients.birth_date is null,completeness,0,1163,0.0,PASS
+patients.gender is null,completeness,0,1163,0.0,PASS
+conditions stop before start,validity,0,38094,0.0,PASS
+encounters.total_claim_cost is null,completeness,0,61459,0.0,PASS
+encounters.stop_ts is null,completeness,0,61459,0.0,PASS
+encounters payer_coverage > total_claim_cost,validity,0,61459,0.0,PASS
+encounters stop before start,validity,0,61459,0.0,PASS
+encounters -> patients (orphan patient_id),relational,0,61459,0.0,PASS
+encounters negative cost,validity,0,61459,0.0,PASS
+encounters before patient birth,validity,0,61459,0.0,PASS
+conditions patient matches its encounter patient,relational,0,38094,0.0,PASS
+conditions -> encounters (orphan encounter_id),relational,0,38094,0.0,PASS
+claims.encounter_id is null,completeness,0,117889,0.0,PASS
+claims -> encounters (orphan encounter_id),relational,0,117889,0.0,PASS
+claims -> patients (orphan patient_id),relational,0,117889,0.0,PASS

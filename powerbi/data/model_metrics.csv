@@ -1,0 +1,4 @@
+model,test_roc_auc,test_pr_auc,precision_top20,recall_top20,cv5_roc_auc
+Naive rule (prior cost),0.754,0.517,0.51,0.51,
+Logistic Regression,0.764,0.5,0.449,0.449,0.758
+Random Forest,0.808,0.59,0.531,0.531,0.785
